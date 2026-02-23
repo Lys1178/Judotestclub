@@ -1,0 +1,348 @@
+
+@font-face {
+  font-family: 'Atmos'; 
+  src: url('KaushanScript-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Atlas'; 
+  src: url('Montserrat-VariableFont_wght.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* Header */
+
+header {
+   position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;  
+  justify-content: flex-end;
+  height: 170px;
+  row-gap: 50px;
+  padding-bottom: 10px; 
+  background-color : white;
+}
+
+header .nom {
+  font-size: 2rem;
+  font-weight: bold;
+  row-gap: 20px; 
+  font-family: Atmos;
+}
+
+header nav ul {
+  display: flex;
+  gap: 30px; 
+  cursor: pointer;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+header nav ul li a {
+  text-decoration: none;
+  color: #8f5a1e;
+  font-size: 1rem;
+  font-family: Atmos;
+  position: relative; 
+}
+
+header nav ul li a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;               
+  height: 2px;             
+  background-color: #8f5a1e; 
+  transition: width 0.8s ease; 
+}
+
+header nav ul li a:hover::after {
+  width: 100%;
+}
+
+.logo5 {
+  position: absolute;
+  bottom: 9%;
+  left: 10px;
+  width: 300px;
+  height: 140px;
+  object-fit: cover;
+}
+
+.logojudo {
+  position: absolute;
+  bottom: 9%;
+  left: 90%;
+  width: 150px;
+  height: 140px;
+  object-fit: cover;
+}
+
+body{
+  background-color: rgb(255, 255, 255);
+  margin: 0; /* ← ajoute ça */
+  padding: 0;
+}
+
+
+/* Hero */
+
+.hero-container {
+  position: relative;
+  width: 100%;
+  height: 80vh;
+  overflow: hidden; /* pour que le ::after reste dans le conteneur */
+  margin-top: 170px;
+}
+
+.hero {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: relative; /* nécessaire pour ::after */
+}
+
+/* Dégradé noir subtil sur l'image */
+.hero-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), rgba(0,0,0,0)); /* noir vers transparent */
+  pointer-events: none;
+}
+
+.kendo {
+  position: absolute;  
+  top: 20%;            
+  left: 5%;           
+  width: 10%;
+  height: 40%;
+  object-fit: cover;
+  opacity: 0.5;        
+  z-index: 10;
+}
+
+.hero-text {
+  position: absolute;
+  bottom: 90px;
+  left: 10%;
+  color: white;
+  font-size: 1.2rem;
+  z-index: 15;
+  font-family: "Atlas", sans-serif;
+  font-weight: bold;
+  transform: none; /* supprime le translateX pour éviter le décalage */
+}
+
+.hero-text2 {
+  position: absolute;
+  bottom: 120px;
+  left: 10%;
+  color: white;
+  font-size: 1.2rem;
+  z-index: 15;
+  font-family: "Atlas", sans-serif;
+  transform: none; /* supprime le translateX pour éviter le décalage */
+}
+
+.buy {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  bottom: 8%;
+  left: 9%;
+  height: 7%;
+  width: 8%;
+  z-index: 15;
+  background-color: white;
+  transition: background-color 0.5s ease;
+}
+
+.buy:hover {
+  background-color: rgb(190, 190, 190);
+}
+
+.buy a {
+  color: black;
+  text-decoration: none;
+  font-family: "Atlas";
+  padding: 10px 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.Cb {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column; /* ← empile les éléments verticalement */
+  padding: 60px;
+  padding-top:200px;
+  width: 100%;
+  height: 600px;
+  background-color: rgba(231, 231, 231, 0.421);
+  box-sizing: border-box; /* ← évite que le padding fasse dépasser */
+  margin-bottom : 170px;
+}
+
+.Deco{
+  width : 20px;
+  padding : 10px;
+  background-color: #8f5a1e;
+}
+
+.Cb h2{
+  color : rgb(0, 0, 0);
+  font-size : 30px;
+  font-family: "Atmos";
+  margin-left : 40px;
+}
+
+.Cb a {
+  color: rgb(0, 0, 0);
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  padding: 10px;
+  font-size: 15px;
+  word-break: break-word; /* ← force le texte à revenir à la ligne */
+  max-width: 100%;
+}
+
+/* Main content */
+
+main a{
+  color : rgb(0, 0, 0);
+  font-family: "Atmos";
+  font-size: 40px;
+}
+
+main.programmes {
+  display: flex;
+  gap: 20px;
+  align-items : center;
+  justify-content : center;
+  flex-direction: column;
+  margin-bottom: 200px;
+}
+
+.card {
+  width: 600px;
+
+  overflow: hidden; 
+  margin-bottom: 40px;
+  border: 1px solid rgb(255, 255, 255);
+}
+
+
+
+.pr {
+  width: 100%;       
+  height: 400px;     
+  object-fit: cover; 
+  display: block;
+  position: relative;
+}
+
+.card-content {
+  padding: 20px;
+  background-color: rgb(255, 255, 255);
+  color: rgb(0, 0, 0);
+  font-family: Atlas;
+  
+}
+.card-content::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;               
+  height: 2px;             
+  background-color: #8f5a1e; 
+  transition: width 0.8s ease; 
+}
+
+.card-content:hover::after {
+  width: 100%;
+}
+.buy1 {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: 0.5px solid black; 
+  background-color: #ffffff;
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  font-family: "Atlas";
+  font-size: 20px;
+  
+}
+
+.img {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: rgb(0, 0, 0);
+  font-size: 30px;
+}
+
+.img .ttl {
+  font-family: "Atmos";
+  margin-bottom: 20px;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;           
+  justify-content: center;
+}
+
+.box {
+  width: 400px;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;    
+}
+
+.box:hover {
+  opacity: 50%;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height : 50px;
+  color : white;
+  background-color: rgb(12, 12, 12);
+}
+
+footer .cr {
+  display: flex;           
+  justify-content: center; 
+  gap: 20px;               
+  align-items: center;     
+}
+
+footer .cr .df a {
+  color: white;
+  text-decoration: none;
+}
